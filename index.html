@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freelancer Workspace | Profile & Proposals</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar no-print">
+        <div class="container nav-container">
+            <div class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                FreelanceSpace
+            </div>
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="profile">Profile Builder</button>
+                <button class="tab-btn" data-tab="proposal">Proposal Generator</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container app-grid">
+        
+        <div id="tab-profile" class="tab-content active">
+            <div class="form-panel no-print">
+                <h2>Profile Builder</h2>
+                
+                <div class="form-group">
+                    <label>Profile Photo</label>
+                    <div class="file-upload-wrapper">
+                        <label for="profileImg" class="btn btn-outline w-100">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                            Upload Photo
+                        </label>
+                        <input type="file" id="profileImg" accept="image/*" class="hidden">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="profName" value="Alex Developer">
+                    </div>
+                    <div class="form-group">
+                        <label>Hourly Rate ($)</label>
+                        <input type="number" id="profRate" value="65">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Professional Title</label>
+                    <input type="text" id="profTitle" value="Flutter & Firebase Expert">
+                </div>
+
+                <div class="form-group">
+                    <label>Bio</label>
+                    <textarea id="profBio" rows="4">I specialize in building high-performance, cross-platform mobile and web applications. With deep expertise in Flutter and Firebase, I deliver seamless user experiences and robust backend architectures tailored to your business needs.</textarea>
+                </div>
+
+                <div class="form-section">
+                    <h3>Skills</h3>
+                    <div class="input-with-button">
+                        <input type="text" id="newSkillInput" placeholder="e.g., UI/UX Design">
+                        <button class="btn btn-secondary" id="addSkillBtn">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        </button>
+                    </div>
+                    <div class="tags-container" id="skillsTagContainer"></div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Experience</h3>
+                    <div id="experienceInputs"></div>
+                    <button class="btn btn-outline w-100 mt-2" id="addExpBtn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        Add Experience
+                    </button>
+                </div>
+
+                <div class="form-section">
+                    <h3>Portfolio</h3>
+                    <div id="portfolioInputs"></div>
+                    <button class="btn btn-outline w-100 mt-2" id="addPortBtn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        Add Portfolio Item
+                    </button>
+                </div>
+            </div>
+
+            <div class="preview-panel-wrapper no-print">
+                <div class="preview-panel" id="profilePreview">
+                    <div class="profile-card">
+                        <div class="profile-header">
+                            <div class="profile-avatar" id="prevAvatar"></div>
+                            <div class="profile-title-block">
+                                <h1 id="prevName">Alex Developer</h1>
+                                <h2 id="prevTitle">Flutter & Firebase Expert</h2>
+                                <div class="rate-badge">$<span id="prevRate">65</span> / hr</div>
+                            </div>
+                        </div>
+                        <div class="profile-body">
+                            <h3>About Me</h3>
+                            <p id="prevBio">I specialize in building high-performance, cross-platform mobile and web applications.</p>
+                            
+                            <h3>Core Skills</h3>
+                            <div class="preview-tags" id="prevSkills"></div>
+
+                            <div class="preview-grid">
+                                <div>
+                                    <h3>Experience</h3>
+                                    <div class="timeline" id="prevExp"></div>
+                                </div>
+                                <div>
+                                    <h3>Featured Work</h3>
+                                    <div class="portfolio-list" id="prevPort"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-proposal" class="tab-content">
+            <div class="form-panel no-print">
+                <h2>Proposal Generator</h2>
+                
+                <div class="form-group">
+                    <label>Client Name</label>
+                    <input type="text" id="propClient" value="LaptopHarbor LLC">
+                </div>
+
+                <div class="form-group">
+                    <label>Project Title</label>
+                    <input type="text" id="propTitle" value="Cross-Platform E-Commerce App Development">
+                </div>
+
+                <div class="form-group">
+                    <label>Project Description</label>
+                    <textarea id="propDesc" rows="3">Development of a scalable mobile application using Flutter and Firebase, featuring user authentication, product catalog, cart management, and payment gateway integration.</textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Start Date</label>
+                        <input type="date" id="propStart">
+                    </div>
+                    <div class="form-group">
+                        <label>Est. Duration</label>
+                        <input type="text" id="propDuration" value="6 Weeks">
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Itemized Services</h3>
+                    <div class="services-table-editor">
+                        <div class="ste-header">
+                            <div>Service Name</div>
+                            <div>Hours</div>
+                            <div>Rate ($)</div>
+                            <div></div>
+                        </div>
+                        <div id="servicesInputs"></div>
+                    </div>
+                    <button class="btn btn-outline w-100 mt-2" id="addSvcBtn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        Add Service Item
+                    </button>
+                </div>
+
+                <div class="form-group">
+                    <label>Payment Terms</label>
+                    <select id="propTerms">
+                        <option value="50% Upfront, 50% on Completion">50% Upfront, 50% on Completion</option>
+                        <option value="Milestone-Based Payments">Milestone-Based Payments</option>
+                        <option value="100% on Completion">100% on Completion</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Custom Message</label>
+                    <textarea id="propMsg" rows="3">Thank you for considering my services. I look forward to the possibility of working together to bring LaptopHarbor to life.</textarea>
+                </div>
+                
+                <button class="btn btn-primary w-100 mt-4" onclick="window.print()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    Download as PDF
+                </button>
+            </div>
+
+            <div class="preview-panel-wrapper print-wrapper">
+                <div class="preview-panel document-preview" id="proposalPreview">
+                    <div class="doc-header">
+                        <div>
+                            <h1>Project Proposal</h1>
+                            <div class="doc-meta" id="docDate">Date: </div>
+                        </div>
+                        <div class="doc-brand">
+                            <strong id="docMyName">Alex Developer</strong><br>
+                            <span id="docMyTitle">Flutter & Firebase Expert</span>
+                        </div>
+                    </div>
+
+                    <div class="doc-section">
+                        <div class="doc-label">Prepared For:</div>
+                        <h2 id="docClient">Client Name</h2>
+                    </div>
+
+                    <div class="doc-section">
+                        <div class="doc-label">Project:</div>
+                        <h2 id="docTitle">Project Title</h2>
+                        <p id="docDesc">Project description goes here...</p>
+                    </div>
+
+                    <div class="doc-section doc-grid-2">
+                        <div>
+                            <div class="doc-label">Proposed Start Date:</div>
+                            <strong id="docStart">TBD</strong>
+                        </div>
+                        <div>
+                            <div class="doc-label">Estimated Duration:</div>
+                            <strong id="docDuration">6 Weeks</strong>
+                        </div>
+                    </div>
+
+                    <div class="doc-section">
+                        <div class="doc-label">Investment Breakdown:</div>
+                        <table class="doc-table">
+                            <thead>
+                                <tr>
+                                    <th>Service Description</th>
+                                    <th class="text-right">Hours</th>
+                                    <th class="text-right">Rate</th>
+                                    <th class="text-right">Line Total</th>
+                                </tr>
+                            </thead>
+                            <tbody id="docTableBody">
+                                </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="3" class="text-right"><strong>Total Investment:</strong></td>
+                                    <td class="text-right"><strong class="doc-total" id="docTotal">$0.00</strong></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+
+                    <div class="doc-section">
+                        <div class="doc-label">Payment Terms:</div>
+                        <p id="docTerms">50% Upfront, 50% on Completion</p>
+                    </div>
+
+                    <div class="doc-section">
+                        <div class="doc-label">Message:</div>
+                        <p id="docMsg" style="font-style: italic;"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
